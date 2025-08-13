@@ -1,0 +1,18 @@
+name: TempFly
+version: 1.0
+main: dev.king.tempfly.TempFly
+api-version: 1.21
+commands:
+  tempfly:
+    description: Gestisce il volo temporaneo dei giocatori
+    usage: /tempfly on|off|time|add
+permissions:
+  tempfly.use:
+    description: Permette di usare i comandi /tempfly on, off, time
+    default: true
+  tempfly.infinite:
+    description: Permette di avere volo infinito senza consumare tempo
+    default: op
+  tempfly.add:
+    description: Permette di aggiungere tempo di volo ad altri giocatori
+    default: op
