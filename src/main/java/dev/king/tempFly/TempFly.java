@@ -19,9 +19,9 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
     private FileConfiguration playersConfig;
     private File playersFile;
 
-    // Map: UUID -> tempo rimanente in secondi
+
     private final Map<UUID, Integer> flightTimes = new HashMap<>();
-    // Map: UUID -> data ultimo daily volo
+
     private final Map<UUID, LocalDate> lastDaily = new HashMap<>();
 
     @Override
@@ -32,7 +32,7 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
         this.getCommand("tempfly").setExecutor(this);
         this.getCommand("tempfly").setTabCompleter(this);
 
-        // Scheduler ogni secondo: riduce tempo volo se attivo e mostra avvisi
+
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -143,7 +143,7 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
                 return true;
             }
 
-            // Toggle fly
+
             if (p.getAllowFlight() && p.isFlying()) {
                 p.setAllowFlight(false);
                 p.setFlying(false);
@@ -187,7 +187,7 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
                     p.setAllowFlight(false);
                     p.setFlying(false);
                     p.sendMessage(ChatColor.YELLOW + "✈ Volo disattivato.");
-                } else { // time
+                } else { 
                     if (p.hasPermission("tempfly.infinite")) {
                         p.sendMessage(ChatColor.AQUA + "Hai volo infinito!");
                     } else {
@@ -258,7 +258,7 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
 
 
 
-    // Metodo fuori da onCommand, dentro la stessa classe:
+
     private String formatTime(int totalSeconds) {
         int hours = totalSeconds / 3600;
         int minutes = (totalSeconds % 3600) / 60;
@@ -304,3 +304,4 @@ public class TempFly extends JavaPlugin implements CommandExecutor, TabCompleter
         return Collections.emptyList();
     }
 }
+
